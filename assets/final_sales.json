@@ -1,0 +1,230 @@
+{
+ "source": "D102_전체매출_홍해진.xlsx",
+ "basis": "결제합계 = 수수료 반영(정산) 기준. 실제 거래액은 이보다 높음.",
+ "firstSale": {
+  "year": 2018,
+  "month": 7,
+  "amount": 1162800,
+  "orders": 2
+ },
+ "revenueByYear": [
+  {
+   "year": 2019,
+   "revenue": 225335772,
+   "months": 12,
+   "partial": false,
+   "orders": 1399
+  },
+  {
+   "year": 2020,
+   "revenue": 706341972,
+   "months": 12,
+   "partial": false,
+   "orders": 5425
+  },
+  {
+   "year": 2021,
+   "revenue": 1708102122,
+   "months": 12,
+   "partial": false,
+   "orders": 13769
+  },
+  {
+   "year": 2022,
+   "revenue": 1094456068,
+   "months": 12,
+   "partial": false,
+   "orders": 8924
+  },
+  {
+   "year": 2023,
+   "revenue": 673992959,
+   "months": 12,
+   "partial": false,
+   "orders": 355
+  },
+  {
+   "year": 2024,
+   "revenue": 728857390,
+   "months": 12,
+   "partial": false,
+   "orders": null
+  },
+  {
+   "year": 2025,
+   "revenue": 508079838,
+   "months": 12,
+   "partial": false,
+   "orders": null
+  },
+  {
+   "year": 2026,
+   "revenue": 167583265,
+   "months": 7,
+   "partial": true,
+   "orders": null
+  }
+ ],
+ "peak": {
+  "year": 2021,
+  "revenue": 1708102122
+ },
+ "channelsByYear": [
+  {
+   "year": 2019,
+   "count": 7,
+   "top": [
+    {
+     "name": "홈페이지",
+     "pct": 33.2
+    },
+    {
+     "name": "위메프",
+     "pct": 22.4
+    },
+    {
+     "name": "쿠팡",
+     "pct": 14.8
+    },
+    {
+     "name": "Hmall",
+     "pct": 12.5
+    }
+   ]
+  },
+  {
+   "year": 2020,
+   "count": 10,
+   "top": [
+    {
+     "name": "쿠팡",
+     "pct": 28.0
+    },
+    {
+     "name": "홈페이지",
+     "pct": 23.8
+    },
+    {
+     "name": "Hmall",
+     "pct": 21.8
+    },
+    {
+     "name": "위메프",
+     "pct": 10.6
+    }
+   ]
+  },
+  {
+   "year": 2021,
+   "count": 12,
+   "top": [
+    {
+     "name": "GS샵",
+     "pct": 47.0
+    },
+    {
+     "name": "쿠팡",
+     "pct": 16.4
+    },
+    {
+     "name": "스마트스토어",
+     "pct": 12.3
+    },
+    {
+     "name": "홈페이지",
+     "pct": 11.4
+    }
+   ]
+  },
+  {
+   "year": 2022,
+   "count": 16,
+   "top": [
+    {
+     "name": "GS샵",
+     "pct": 58.4
+    },
+    {
+     "name": "스마트스토어",
+     "pct": 12.4
+    },
+    {
+     "name": "쿠팡",
+     "pct": 9.7
+    },
+    {
+     "name": "홈페이지",
+     "pct": 9.5
+    }
+   ]
+  },
+  {
+   "year": 2023,
+   "count": 17,
+   "top": [
+    {
+     "name": "GS샵",
+     "pct": 53.8
+    },
+    {
+     "name": "홈페이지",
+     "pct": 14.5
+    },
+    {
+     "name": "스마트스토어",
+     "pct": 14.3
+    },
+    {
+     "name": "쿠팡",
+     "pct": 9.0
+    }
+   ]
+  },
+  {
+   "year": 2024,
+   "count": 14,
+   "top": [
+    {
+     "name": "GS샵",
+     "pct": 53.8
+    },
+    {
+     "name": "홈페이지",
+     "pct": 14.5
+    },
+    {
+     "name": "스마트스토어",
+     "pct": 14.3
+    },
+    {
+     "name": "쿠팡",
+     "pct": 9.0
+    }
+   ]
+  },
+  {
+   "year": 2025,
+   "count": 9,
+   "top": [
+    {
+     "name": "GS샵",
+     "pct": 69.1
+    },
+    {
+     "name": "홈페이지",
+     "pct": 13.4
+    },
+    {
+     "name": "쿠팡",
+     "pct": 6.1
+    },
+    {
+     "name": "스마트스토어",
+     "pct": 4.5
+    }
+   ]
+  }
+ ],
+ "totalOrders": 29926,
+ "monthsTracked": 91
+}
