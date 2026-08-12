@@ -130,10 +130,12 @@
       "aria-label": "동시 운영한 판매 채널 수. " +
         rows.map((r) => `${r.y}년 ${r.n}개`).join(", ") + ".",
     });
-    [0, max / 2, max].forEach((v) => {
+    // 눈금값은 정수로 고정한다. max/2 를 그대로 쓰면 홀수 max(예: 17)에서
+    // 선은 8.5 에 그려지는데 라벨만 반올림돼 '9' 로 나와 눈금이 어긋난다.
+    [0, Math.floor(max / 2), max].forEach((v) => {
       svg.appendChild(el("line", { class: "grid", x1: L, x2: W - R, y1: y(v), y2: y(v) }));
       svg.appendChild(el("text", { class: "ax", x: L - 7, y: y(v) + 4, "text-anchor": "end" },
-        String(Math.round(v))));
+        String(v)));
     });
     rows.forEach((r, i) => {
       const cx = L + step * i + step / 2;
