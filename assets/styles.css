@@ -299,6 +299,32 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .case__link { margin-top: .625rem; font-size: .875rem; color: var(--ink-3); }
 .case__link a { font-weight: 500; }
 
+/* ── 매출 관리 방식 ─────────────────────────────────────── */
+.howto { margin-top: clamp(1.5rem, 4vw, 2.25rem); }
+.howto > h3 { font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem; }
+.howto__grid { display: grid; gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+@media (min-width: 760px) { .howto__grid { grid-template-columns: 1fr 1fr; } }
+.howto__grid > div { background: var(--surface); padding: clamp(1.125rem, 2.6vw, 1.5rem); }
+.howto__grid h4 { font-size: .9375rem; font-weight: 600; }
+.howto__grid p { margin-top: .5rem; color: var(--ink-2); font-size: .9375rem; }
+
+/* ── 사이드 프로젝트 ────────────────────────────────────── */
+.side { display: grid; gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+@media (min-width: 780px) { .side { grid-template-columns: repeat(3, 1fr); } }
+.side article { background: var(--surface); padding: clamp(1.25rem, 3vw, 1.625rem); }
+.side h3 { font-size: 1rem; font-weight: 600; }
+.side p { margin-top: .5rem; color: var(--ink-2); font-size: .9375rem; }
+
+/* ── AI 보충 블록 ───────────────────────────────────────── */
+.ai-extra { margin-top: 1.75rem; display: grid; gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+@media (min-width: 760px) { .ai-extra { grid-template-columns: 1fr 1fr; } }
+.ai-extra > div { background: var(--surface); padding: clamp(1.25rem, 3vw, 1.625rem); }
+.ai-extra h3 { font-size: 1rem; font-weight: 600; }
+.ai-extra p { margin-top: .625rem; color: var(--ink-2); font-size: .9375rem; }
+
 /* ── 만든 도구 ──────────────────────────────────────────── */
 .tools { display: grid; gap: 1px; background: var(--line);
   border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }

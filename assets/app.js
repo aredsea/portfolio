@@ -115,49 +115,36 @@
     host.replaceChildren(svg);
   }
 
-  /* ── 차트 2: 채널 확장 (스몰 멀티플 — 이중축 금지) ──── */
+  /* ── 차트 2: 동시 운영 채널 수 ──────────────────────── */
   function drawChan(host) {
     const rows = D.ch;
-    const W = 720, L = 40, R = 14, PANEL = 118, GAPY = 46, TOP = 26;
-    const H = TOP + PANEL + GAPY + PANEL + 34;
-    const cN = css("--s-d102"), cG = css("--s-ilb");
+    const W = 720, H = 230, L = 40, R = 14, T = 30, B = 40;
+    const c = css("--s-d102");
+    const max = Math.max(...rows.map((r) => r.n));
     const step = (W - L - R) / rows.length;
     const bw = Math.min(44, step * 0.58);
+    const y = (v) => T + (H - T - B) * (1 - v / max);
 
     const svg = el("svg", {
       viewBox: `0 0 ${W} ${H}`, role: "img", style: "min-width:520px",
-      "aria-label": "판매 채널 확장. 운영 채널 수는 " +
-        rows.map((r) => `${r.y}년 ${r.n}개`).join(", ") +
-        ". GS샵 매출 비중은 " + rows.map((r) => `${r.y}년 ${r.gs}%`).join(", ") + ".",
+      "aria-label": "동시 운영한 판매 채널 수. " +
+        rows.map((r) => `${r.y}년 ${r.n}개`).join(", ") + ".",
     });
-
-    function panel(top, key, max, color, title, unit) {
-      svg.appendChild(el("text", { class: "subhead", x: 0, y: top - 8 }, title));
-      svg.appendChild(el("line", { class: "grid", x1: L, x2: W - R, y1: top + PANEL, y2: top + PANEL }));
-      rows.forEach((r, i) => {
-        const v = r[key];
-        const cx = L + step * i + step / 2;
-        const h = PANEL * (v / max);
-        if (v > 0) {
-          const rect = el("rect", {
-            class: "bar", x: cx - bw / 2, y: top + PANEL - h, width: bw,
-            height: Math.max(h, 3), rx: 4, fill: color,
-          });
-          hoverable(rect, `${r.y}년 · ${title} ${v}${unit}`);
-          svg.appendChild(rect);
-        }
-        svg.appendChild(el("text", {
-          class: "val", x: cx, y: top + PANEL - h - 7, "text-anchor": "middle",
-        }, v > 0 ? v + unit : "—"));
-      });
-    }
-
-    panel(TOP, "n", Math.max(...rows.map((r) => r.n)), cN, "운영 채널 수", "개");
-    panel(TOP + PANEL + GAPY, "gs", 100, cG, "GS샵 매출 비중", "%");
-
+    [0, max / 2, max].forEach((v) => {
+      svg.appendChild(el("line", { class: "grid", x1: L, x2: W - R, y1: y(v), y2: y(v) }));
+      svg.appendChild(el("text", { class: "ax", x: L - 7, y: y(v) + 4, "text-anchor": "end" },
+        String(Math.round(v))));
+    });
     rows.forEach((r, i) => {
       const cx = L + step * i + step / 2;
-      svg.appendChild(el("text", { class: "ax", x: cx, y: H - 8, "text-anchor": "middle" },
+      const h = (H - T - B) * (r.n / max);
+      const rect = el("rect", {
+        class: "bar", x: cx - bw / 2, y: y(r.n), width: bw, height: Math.max(h, 3), rx: 4, fill: c,
+      });
+      hoverable(rect, `${r.y}년 · 동시 운영 ${r.n}개 채널`);
+      svg.appendChild(rect);
+      svg.appendChild(el("text", { class: "val", x: cx, y: y(r.n) - 8, "text-anchor": "middle" }, r.n + "개"));
+      svg.appendChild(el("text", { class: "ax", x: cx, y: H - B + 18, "text-anchor": "middle" },
         String(r.y).slice(2) + "년"));
     });
     host.replaceChildren(svg);
@@ -170,12 +157,11 @@
     t.innerHTML =
       "<caption>연도별 결제합계 — 수수료 반영(정산) 기준. 2026년은 7월까지.</caption>" +
       "<thead><tr><th scope='col'>연도</th><th scope='col'>결제합계</th><th scope='col'>주문</th>" +
-      "<th scope='col'>채널 수</th><th scope='col'>GS샵 비중</th></tr></thead><tbody>" +
+      "<th scope='col'>동시 운영 채널</th></tr></thead><tbody>" +
       D.rev.map((r) => {
         const c = D.ch.find((x) => x.y === r.y);
         return `<tr><th scope='row'>${r.y}${r.p ? "*" : ""}</th><td>${fmt(r.v)}원</td>` +
-          `<td>${r.o ? fmt(r.o) + "건" : "—"}</td><td>${c ? c.n + "개" : "—"}</td>` +
-          `<td>${c ? (c.gs ? c.gs + "%" : "—") : "—"}</td></tr>`;
+          `<td>${r.o ? fmt(r.o) + "건" : "—"}</td><td>${c ? c.n + "개" : "—"}</td></tr>`;
       }).join("") + "</tbody>";
     host.replaceChildren(t);
     host.dataset.done = "1";
