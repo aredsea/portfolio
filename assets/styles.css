@@ -338,6 +338,18 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .tool__kpi b { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
 .tool__tech { margin-top: .875rem; padding-top: .75rem; border-top: 1px solid var(--line);
   color: var(--ink-3); font-size: .8125rem; line-height: 1.6; }
+.tool__link {
+  margin-top: .875rem; display: inline-flex; align-items: center; gap: .4rem;
+  min-height: 44px; padding: .55rem 1rem;
+  background: var(--accent-tint); color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: var(--r-md); font-size: .9375rem; font-weight: 600; text-decoration: none;
+  transition: border-color .16s var(--ease), transform .12s var(--ease);
+}
+.tool__link:hover { border-color: var(--accent); }
+.tool__link:active { transform: scale(.97); }
+.tool__link svg { flex: none; }
+.tool__linknote { margin-top: .5rem; color: var(--ink-3); font-size: .8125rem; }
 
 /* ── AI 활용 ────────────────────────────────────────────── */
 .ai-grid { display: grid; gap: 1px; background: var(--line);
